@@ -29,7 +29,7 @@ Každý proces má vlastní složku pojmenovanou úplným názvem procesu. Slož
 │   ├── Pxx-<zkrácený název>-diagram-ID.bpmn / .png        podrobná verze s identifikátory prvků
 │   ├── Pxx-<zkrácený název>-diagram-lite.bpmn / .png      zjednodušená verze
 │   └── Pxx-<zkrácený název>-diagram-lite-ID.bpmn / .png   zjednodušená verze s identifikátory prvků
-└── Zdroje/                                       kopie dokumentů, ze kterých vychází profil a modely
+└── Zdroje/                               kopie dokumentů, ze kterých vychází profil a modely
 ```
 
 Přípona „lite“ označuje zjednodušenou verzi modelu, přípona „ID“ verzi s identifikátory prvků.
