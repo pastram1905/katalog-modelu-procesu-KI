@@ -1,0 +1,1583 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_P31" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.52.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <bpmn:collaboration id="Collaboration_P31">
+    <bpmn:participant id="Participant_Zahranicni" name="Zahraniční vysoká škola" />
+    <bpmn:participant id="Participant_KatKoord" name="Katederní koordinátor programu Erasmus+ (KI)" processRef="Process_Participant_KatKoord" />
+    <bpmn:participant id="Participant_FakKoord" name="Fakultní koordinátor programu Erasmus+ (PřF)" processRef="Process_Participant_FakKoord" />
+    <bpmn:participant id="Participant_StudOdd" name="Studijní oddělení PřF" processRef="Process_Participant_StudOdd" />
+    <bpmn:participant id="Participant_Rektorat" name="Oddělení pro vnější vztahy rektorátu UJEP" processRef="Process_Participant_Rektorat" />
+    <bpmn:participant id="Participant_Student" name="Student" processRef="Process_Participant_Student" />
+    <bpmn:participant id="Participant_Fakulta" name="Přírodovědecká fakulta UJEP" processRef="Process_Participant_Fakulta" />
+    <bpmn:messageFlow id="M1" sourceRef="S_T1" targetRef="KK_S1" />
+    <bpmn:messageFlow id="M2" sourceRef="S_T2" targetRef="FK_S1" />
+    <bpmn:messageFlow id="M3" sourceRef="FK_T1" targetRef="S_T3" />
+    <bpmn:messageFlow id="M4" sourceRef="S_Td" targetRef="SO_S" />
+    <bpmn:messageFlow id="M5" sourceRef="SO_T" targetRef="S_Cd" />
+    <bpmn:messageFlow id="M6" sourceRef="F_T4" targetRef="R_S1" />
+    <bpmn:messageFlow id="M7" sourceRef="R_T3" targetRef="S_C1" />
+    <bpmn:messageFlow id="M8" sourceRef="F_T3" targetRef="S_C1" />
+    <bpmn:messageFlow id="M9" sourceRef="S_T13" targetRef="KK_S2" />
+    <bpmn:messageFlow id="M10" sourceRef="KK_T2" targetRef="S_C2" />
+    <bpmn:messageFlow id="M11" sourceRef="S_T14" targetRef="FK_S2" />
+    <bpmn:messageFlow id="M12" sourceRef="FK_T3" targetRef="Participant_Zahranicni" />
+    <bpmn:messageFlow id="M13" sourceRef="Participant_Zahranicni" targetRef="S_C3" />
+    <bpmn:messageFlow id="M14" sourceRef="S_T16" targetRef="R_S2" />
+    <bpmn:messageFlow id="M15" sourceRef="R_T5" targetRef="S_C4" />
+    <bpmn:messageFlow id="M16" sourceRef="S_T20" targetRef="R_C1" />
+    <bpmn:textAnnotation id="A_KK">
+      <bpmn:text>Katederní koordinátor potvrzuje protokol
+jako akademický koordinátor.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_SO">
+      <bpmn:text>Za poslední ukončený rok studia.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_Rozh">
+      <bpmn:text>Rozhoduje podle počtu zájemců
+a dostupných finančních prostředků.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_Zero">
+      <bpmn:text>Nestačí-li finanční prostředky, může student
+vycestovat bez finanční podpory (zero-grant).</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_Kontrola">
+      <bpmn:text>Kratší pobyt vede k dodatku smlouvy nebo k vrácení části podpory.
+Při nesplnění kreditů může být stanovena finanční sankce.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_Prihl">
+      <bpmn:text>Záložka Nabídka výjezdů, nejvýše 3 přihlášky.
+Do uzavření výběrového řízení lze výjezd
+zrušit bez udání důvodu, poté jen
+na odůvodněnou žádost děkanovi.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_Jazyk">
+      <bpmn:text>Maturitní vysvědčení (státní část CERMAT),
+jazykový certifikát nebo potvrzení z UJEP.
+Úroveň jazykových znalostí za UJEP potvrzuje
+Mgr. Zuzana Procházková z CJP PF UJEP.
+Formulář potvrzení:
+https://prf.ujep.cz/wp-content/uploads/Jazykovy_certifikat-4.docx</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_Nahrat">
+      <bpmn:text>Přihlášku, motivační dopis, doklad o znalosti jazyka
+a výpis studijních výsledků je nutné nahrát do termínu stanoveného fakultou.
+Přihláška a čestné prohlášení:
+https://prf.ujep.cz/wp-content/uploads/2026_SMS_VR_LS_26-27_prihlaska_a_cestne_prohlaseni.docx
+Motivační dopis: https://prf.ujep.cz/wp-content/uploads/Motivacni_dopis-SMS-5.docx</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_Plan">
+      <bpmn:text>Výběr kurzů student konzultuje s akademickým (katederním) nebo fakultním koordinátorem.
+Student dojedná uznání zahraničního studia.
+Alespoň 20 kreditů za semestr, 40 kreditů za dva semestry.
+Při práci na závěrečné práci lze požádat o snížení nejvýše o 5 kreditů.
+Vzor studijní smlouvy:
+https://www.ujep.cz/wp-content/uploads/2026/09/2026_SMS_studijni_smlouva_pouze_vzor.docx</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_Protokol">
+      <bpmn:text>Vyplňují se jen v případě potřeby.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_Predat">
+      <bpmn:text>Studijní smlouva, případně protokol ke studijnímu plánu
+a formuláře zahraniční školy, výpis studijních výsledků.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_LA">
+      <bpmn:text>Studijní smlouvu elektronicky uzavírají
+student, fakulta a zahraniční škola.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_Ucast">
+      <bpmn:text>Student přinese dokumenty od zahraniční školy,
+její harmonogram s termínem zahájení a ukončení studia
+a číslo účtu ve formátu IBAN u české bankovní instituce,
+ideálně v eurech.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_Pobyt">
+      <bpmn:text>Pobyt trvá 2 až 12 měsíců.
+Změny studijní smlouvy je nutné zaznamenat v IS/STAG
+a nechat schválit do 1 měsíce od zahájení studia.
+Pobyt lze prodloužit ze zimního do letního semestru
+na žádost zaslanou fakultnímu koordinátorovi
+nejméně 30 dnů před původním koncem pobytu.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_Odevzdat">
+      <bpmn:text>Do 30 dnů po ukončení pobytu: potvrzení termínu pobytu,
+výpis výsledků ze zahraniční školy, studijní smlouva a její změny,
+závěrečná zpráva a doklady o fyzickém pobytu.
+Dokumenty potvrzují oprávněnost čerpání finančních prostředků Erasmus+.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_Vyhl">
+      <bpmn:text>Fakulta vyhlásí termíny, požadované
+dokumenty a bonifikaci.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_Bonif">
+      <bpmn:text>Bonifikace:
+první výjezd v aktuálním studiu – 10 bodů,
+výjezd v posledním ročníku – 10 bodů,
+členství v ESN – 5 bodů,
+studijní průměr 1,0–1,50 – 15 bodů,
+studijní průměr 1,51–2,0 – 10 bodů,
+studijní průměr nad 2,0 – 5 bodů,
+pohovor s fakultním koordinátorem – 10 bodů.
+Průměr se počítá za poslední ukončený rok studia.
+Při rovnosti bodů rozhoduje studijní průměr.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_Potvrzeni">
+      <bpmn:text>Formulář:
+https://www.ujep.cz/wp-content/uploads/2026/09/2026_SMS_potvrzeni_delky_a_vypis_studijnich_vysledku.docx</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_Zprava">
+      <bpmn:text>Odkaz na zprávu v aplikaci EU přijde
+e-mailem po ukončení pobytu, informace
+o registraci v databázi DZS během pobytu.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_KontaktKK">
+      <bpmn:text>RNDr. Petr Kubera, Ph.D.
+katederní koordinátor programu Erasmus+
+Místnost: 6.03 (CPTO)
+Telefon: +420 475 286 716
+E-mail: petr.kubera@ujep.cz</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_KontaktFK">
+      <bpmn:text>Mgr. Bohumila Vykouková
+fakultní koordinátorka programu Erasmus+
+Pracoviště: děkanát PřF UJEP
+Místnost: 8.13 (CPTO)
+Telefon: +420 475 286 659
+E-mail: bohumila.vykoukova@ujep.cz</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Assoc_A_KK" associationDirection="None" sourceRef="KK_T2" targetRef="A_KK" />
+    <bpmn:association id="Assoc_A_Rozh" associationDirection="None" sourceRef="R_T1" targetRef="A_Rozh" />
+    <bpmn:association id="Assoc_A_Zero" associationDirection="None" sourceRef="R_T4" targetRef="A_Zero" />
+    <bpmn:association id="Assoc_A_Kontrola" associationDirection="None" sourceRef="R_T6" targetRef="A_Kontrola" />
+    <bpmn:association id="Assoc_A_Prihl" associationDirection="None" sourceRef="S_T4" targetRef="A_Prihl" />
+    <bpmn:association id="Assoc_A_Jazyk" associationDirection="None" sourceRef="S_Tc" targetRef="A_Jazyk" />
+    <bpmn:association id="Assoc_A_Nahrat" associationDirection="None" sourceRef="S_T9" targetRef="A_Nahrat" />
+    <bpmn:association id="Assoc_A_Plan" associationDirection="None" sourceRef="S_T10" targetRef="A_Plan" />
+    <bpmn:association id="Assoc_A_Protokol" associationDirection="None" sourceRef="S_T12" targetRef="A_Protokol" />
+    <bpmn:association id="Assoc_A_Predat" associationDirection="None" sourceRef="S_T14" targetRef="A_Predat" />
+    <bpmn:association id="Assoc_A_LA" associationDirection="None" sourceRef="S_T15" targetRef="A_LA" />
+    <bpmn:association id="Assoc_A_Ucast" associationDirection="None" sourceRef="S_T17" targetRef="A_Ucast" />
+    <bpmn:association id="Assoc_A_Pobyt" associationDirection="None" sourceRef="S_T18" targetRef="A_Pobyt" />
+    <bpmn:association id="Assoc_A_Odevzdat" associationDirection="None" sourceRef="S_T20" targetRef="A_Odevzdat" />
+    <bpmn:association id="Assoc_A_Vyhl" associationDirection="None" sourceRef="F_Start" targetRef="A_Vyhl" />
+    <bpmn:association id="Assoc_A_Bonif" associationDirection="None" sourceRef="F_T2" targetRef="A_Bonif" />
+    <bpmn:association id="Assoc_A_Zprava" associationDirection="None" sourceRef="S_T19" targetRef="A_Zprava" />
+    <bpmn:association id="Assoc_A_KontaktKK" associationDirection="None" sourceRef="KK_T1" targetRef="A_KontaktKK" />
+    <bpmn:association id="Assoc_A_KontaktFK" associationDirection="None" sourceRef="FK_T1" targetRef="A_KontaktFK" />
+    <bpmn:association id="Assoc_A_SO" associationDirection="None" sourceRef="SO_T" targetRef="A_SO" />
+    <bpmn:association id="Assoc_A_Potvrzeni" associationDirection="None" sourceRef="S_DOv" targetRef="A_Potvrzeni" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Participant_KatKoord" name="Vyřizování studijního pobytu v zahraničí – katederní koordinátor" isExecutable="false">
+    <bpmn:startEvent id="KK_S1" name="Student požádal o konzultaci">
+      <bpmn:outgoing>KK_F1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_KK_S1" />
+    </bpmn:startEvent>
+    <bpmn:task id="KK_T1" name="Konzultovat se studentem možnost studia v zahraničí">
+      <bpmn:incoming>KK_F1</bpmn:incoming>
+      <bpmn:outgoing>KK_F2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="KK_E1" name="Konzultace proběhla">
+      <bpmn:incoming>KK_F2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="KK_S2" name="Protokol ke studijnímu plánu obdržen">
+      <bpmn:outgoing>KK_G1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_KK_S2" />
+    </bpmn:startEvent>
+    <bpmn:sendTask id="KK_T2" name="Potvrdit protokol ke studijnímu plánu">
+      <bpmn:incoming>KK_G1</bpmn:incoming>
+      <bpmn:outgoing>KK_G2</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="KK_E2" name="Protokol potvrzen">
+      <bpmn:incoming>KK_G2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="KK_F1" sourceRef="KK_S1" targetRef="KK_T1" />
+    <bpmn:sequenceFlow id="KK_F2" sourceRef="KK_T1" targetRef="KK_E1" />
+    <bpmn:sequenceFlow id="KK_G1" sourceRef="KK_S2" targetRef="KK_T2" />
+    <bpmn:sequenceFlow id="KK_G2" sourceRef="KK_T2" targetRef="KK_E2" />
+  </bpmn:process>
+  <bpmn:process id="Process_Participant_FakKoord" name="Vyřizování studijního pobytu v zahraničí – fakultní koordinátor" isExecutable="false">
+    <bpmn:startEvent id="FK_S1" name="Student požádal o konzultaci">
+      <bpmn:outgoing>FK_F1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_FK_S1" />
+    </bpmn:startEvent>
+    <bpmn:task id="FK_T1" name="Poskytnout přehled partnerských škol a poradit s výběrem">
+      <bpmn:incoming>FK_F1</bpmn:incoming>
+      <bpmn:outgoing>FK_F2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="FK_E1" name="Konzultace proběhla">
+      <bpmn:incoming>FK_F2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="FK_F1" sourceRef="FK_S1" targetRef="FK_T1" />
+    <bpmn:sequenceFlow id="FK_F2" sourceRef="FK_T1" targetRef="FK_E1" />
+    <bpmn:startEvent id="FK_S2" name="Dokumenty od studenta obdrženy">
+      <bpmn:outgoing>FK_G1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_FK_S2" />
+    </bpmn:startEvent>
+    <bpmn:task id="FK_T2" name="Zkontrolovat dokumenty">
+      <bpmn:incoming>FK_G1</bpmn:incoming>
+      <bpmn:outgoing>FK_G2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sendTask id="FK_T3" name="Odeslat dokumenty na zahraniční vysokou školu">
+      <bpmn:incoming>FK_G2</bpmn:incoming>
+      <bpmn:outgoing>FK_G3</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:task id="FK_T4" name="Podepsat studijní smlouvu elektronicky">
+      <bpmn:incoming>FK_G3</bpmn:incoming>
+      <bpmn:outgoing>FK_G4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="FK_E2" name="Studijní smlouva podepsána">
+      <bpmn:incoming>FK_G4</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="FK_G1" sourceRef="FK_S2" targetRef="FK_T2" />
+    <bpmn:sequenceFlow id="FK_G2" sourceRef="FK_T2" targetRef="FK_T3" />
+    <bpmn:sequenceFlow id="FK_G3" sourceRef="FK_T3" targetRef="FK_T4" />
+    <bpmn:sequenceFlow id="FK_G4" sourceRef="FK_T4" targetRef="FK_E2" />
+  </bpmn:process>
+  <bpmn:process id="Process_Participant_StudOdd" name="Vyřizování studijního pobytu v zahraničí – studijní oddělení PřF" isExecutable="false">
+    <bpmn:startEvent id="SO_S" name="Žádost o výpis obdržena">
+      <bpmn:outgoing>SO_F1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_SO_S" />
+    </bpmn:startEvent>
+    <bpmn:sendTask id="SO_T" name="Vydat výpis studijních výsledků">
+      <bpmn:incoming>SO_F1</bpmn:incoming>
+      <bpmn:outgoing>SO_F2</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="SO_E" name="Výpis vydán">
+      <bpmn:incoming>SO_F2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SO_F1" sourceRef="SO_S" targetRef="SO_T" />
+    <bpmn:sequenceFlow id="SO_F2" sourceRef="SO_T" targetRef="SO_E" />
+  </bpmn:process>
+  <bpmn:process id="Process_Participant_Rektorat" name="Vyřizování studijního pobytu v zahraničí – oddělení pro vnější vztahy" isExecutable="false">
+    <bpmn:startEvent id="R_S1" name="Přihláška postoupena">
+      <bpmn:outgoing>R_F1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_R_S1" />
+    </bpmn:startEvent>
+    <bpmn:task id="R_T1" name="Rozhodnout o zařazení přihlášky do plánu výjezdů">
+      <bpmn:incoming>R_F1</bpmn:incoming>
+      <bpmn:outgoing>R_F2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="R_T2" name="Rozdělit uchazeče na prioritní a náhradní skupinu">
+      <bpmn:incoming>R_F2</bpmn:incoming>
+      <bpmn:outgoing>R_F3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sendTask id="R_T3" name="Oznámit studentovi výsledek výběrového řízení">
+      <bpmn:incoming>R_F3</bpmn:incoming>
+      <bpmn:outgoing>R_F4</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="R_E1" name="Výsledek oznámen">
+      <bpmn:incoming>R_F4</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="R_S2" name="Žádost o termín obdržena">
+      <bpmn:outgoing>R_G1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_R_S2" />
+    </bpmn:startEvent>
+    <bpmn:task id="R_T4" name="Uzavřít se studentem účastnickou smlouvu">
+      <bpmn:incoming>R_G1</bpmn:incoming>
+      <bpmn:outgoing>R_G2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sendTask id="R_T5" name="Vyplatit finanční podporu">
+      <bpmn:incoming>R_G2</bpmn:incoming>
+      <bpmn:outgoing>R_G3</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:intermediateCatchEvent id="R_C1" name="Doklady po návratu obdrženy">
+      <bpmn:incoming>R_G3</bpmn:incoming>
+      <bpmn:outgoing>R_G4</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_R_C1" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="R_T6" name="Zkontrolovat doklady">
+      <bpmn:incoming>R_G4</bpmn:incoming>
+      <bpmn:outgoing>R_G5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="R_E2" name="Studijní pobyt úspěšně absolvován">
+      <bpmn:incoming>R_G5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="R_F1" sourceRef="R_S1" targetRef="R_T1" />
+    <bpmn:sequenceFlow id="R_F2" sourceRef="R_T1" targetRef="R_T2" />
+    <bpmn:sequenceFlow id="R_F3" sourceRef="R_T2" targetRef="R_T3" />
+    <bpmn:sequenceFlow id="R_F4" sourceRef="R_T3" targetRef="R_E1" />
+    <bpmn:sequenceFlow id="R_G1" sourceRef="R_S2" targetRef="R_T4" />
+    <bpmn:sequenceFlow id="R_G2" sourceRef="R_T4" targetRef="R_T5" />
+    <bpmn:sequenceFlow id="R_G3" sourceRef="R_T5" targetRef="R_C1" />
+    <bpmn:sequenceFlow id="R_G4" sourceRef="R_C1" targetRef="R_T6" />
+    <bpmn:sequenceFlow id="R_G5" sourceRef="R_T6" targetRef="R_E2" />
+  </bpmn:process>
+  <bpmn:process id="Process_Participant_Student" name="Vyřizování studijního pobytu v zahraničí – student" isExecutable="false">
+    <bpmn:startEvent id="S_Start" name="Student má zájem o studijní pobyt v zahraničí v rámci programu Erasmus+">
+      <bpmn:outgoing>S_F1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sendTask id="S_T1" name="Konzultovat studium v zahraničí s katederním koordinátorem">
+      <bpmn:incoming>S_F1</bpmn:incoming>
+      <bpmn:outgoing>S_F2</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="S_T2" name="Konzultovat výběr školy s fakultním koordinátorem">
+      <bpmn:incoming>S_F2</bpmn:incoming>
+      <bpmn:outgoing>S_F3</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:task id="S_T3" name="Vybrat zahraniční vysokou školu">
+      <bpmn:incoming>S_F3</bpmn:incoming>
+      <bpmn:outgoing>S_F4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="S_T4" name="Přihlásit se do výběrového řízení v IS/STAG">
+      <bpmn:incoming>S_F4</bpmn:incoming>
+      <bpmn:outgoing>S_F5</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DIA_S1">
+        <bpmn:targetRef>S_DS1</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:parallelGateway id="S_P1">
+      <bpmn:incoming>S_F5</bpmn:incoming>
+      <bpmn:outgoing>S_P1a</bpmn:outgoing>
+      <bpmn:outgoing>S_P1b</bpmn:outgoing>
+      <bpmn:outgoing>S_P1c</bpmn:outgoing>
+      <bpmn:outgoing>S_P1d</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:sendTask id="S_Td" name="Požádat studijní oddělení o výpis studijních výsledků">
+      <bpmn:incoming>S_P1a</bpmn:incoming>
+      <bpmn:outgoing>S_Fd</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:intermediateCatchEvent id="S_Cd" name="Výpis studijních výsledků obdržen">
+      <bpmn:incoming>S_Fd</bpmn:incoming>
+      <bpmn:outgoing>S_P2a</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_Sd">
+        <bpmn:targetRef>S_DOd</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+      <bpmn:messageEventDefinition id="MsgDef_S_Cd" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="S_Ta" name="Vyplnit přihlášku s čestným prohlášením">
+      <bpmn:incoming>S_P1b</bpmn:incoming>
+      <bpmn:outgoing>S_P2b</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_Sa">
+        <bpmn:targetRef>S_DOa</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="S_Tb" name="Napsat motivační dopis v českém jazyce">
+      <bpmn:incoming>S_P1c</bpmn:incoming>
+      <bpmn:outgoing>S_P2c</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_Sb">
+        <bpmn:targetRef>S_DOb</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:parallelGateway id="S_P2">
+      <bpmn:incoming>S_P2a</bpmn:incoming>
+      <bpmn:incoming>S_P2b</bpmn:incoming>
+      <bpmn:incoming>S_P2c</bpmn:incoming>
+      <bpmn:incoming>S_P2d</bpmn:incoming>
+      <bpmn:outgoing>S_F9</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:task id="S_T9" name="Nahrát dokumenty do IS/STAG">
+      <bpmn:incoming>S_F9</bpmn:incoming>
+      <bpmn:outgoing>S_F10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:intermediateCatchEvent id="S_C1" name="Výsledek výběrového řízení obdržen">
+      <bpmn:incoming>S_F10</bpmn:incoming>
+      <bpmn:outgoing>S_F11</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_S_C1" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="S_G1" name="Byl student zařazen do plánu výjezdů?">
+      <bpmn:incoming>S_F11</bpmn:incoming>
+      <bpmn:outgoing>S_F12</bpmn:outgoing>
+      <bpmn:outgoing>S_F13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="S_E2" name="Student nebyl zařazen do plánu výjezdů">
+      <bpmn:incoming>S_F13</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="S_T10" name="Sestavit studijní plán a dojednat uznání studia">
+      <bpmn:incoming>S_F12</bpmn:incoming>
+      <bpmn:outgoing>S_H1</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="S_T11" name="Vyplnit studijní smlouvu v IS/STAG">
+      <bpmn:incoming>S_H1</bpmn:incoming>
+      <bpmn:outgoing>S_H2</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DIA_S2">
+        <bpmn:targetRef>S_DS2</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="S_T12" name="Vyplnit protokol ke studijnímu plánu a formuláře zahraniční školy">
+      <bpmn:incoming>S_H2</bpmn:incoming>
+      <bpmn:outgoing>S_H3</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_Sp">
+        <bpmn:targetRef>S_DOp</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+      <bpmn:dataOutputAssociation id="DOA_Sf">
+        <bpmn:targetRef>S_DOf</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:dataObjectReference id="S_DOp" name="Protokol ke studijnímu plánu" dataObjectRef="DataObject_S_DOp" />
+    <bpmn:dataObject id="DataObject_S_DOp" />
+    <bpmn:dataObjectReference id="S_DOf" name="Formuláře zahraniční školy" dataObjectRef="DataObject_S_DOf" />
+    <bpmn:dataObject id="DataObject_S_DOf" />
+    <bpmn:sendTask id="S_T13" name="Předložit protokol katedernímu koordinátorovi">
+      <bpmn:incoming>S_H3</bpmn:incoming>
+      <bpmn:outgoing>S_H4</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:intermediateCatchEvent id="S_C2" name="Protokol ke studijnímu plánu potvrzen">
+      <bpmn:incoming>S_H4</bpmn:incoming>
+      <bpmn:outgoing>S_H5</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_S_C2" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sendTask id="S_T14" name="Předat dokumenty fakultnímu koordinátorovi">
+      <bpmn:incoming>S_H5</bpmn:incoming>
+      <bpmn:outgoing>S_H6</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:intermediateCatchEvent id="S_C3" name="Vyjádření zahraniční školy obdrženo">
+      <bpmn:incoming>S_H6</bpmn:incoming>
+      <bpmn:outgoing>S_H7</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_S_C3" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="S_G2" name="Přijala zahraniční škola studenta?">
+      <bpmn:incoming>S_H7</bpmn:incoming>
+      <bpmn:outgoing>S_F14</bpmn:outgoing>
+      <bpmn:outgoing>S_F15</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="S_E3" name="Pobyt se neuskuteční">
+      <bpmn:incoming>S_F15</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="S_T15" name="Podepsat studijní smlouvu elektronicky">
+      <bpmn:incoming>S_F14</bpmn:incoming>
+      <bpmn:outgoing>S_I1</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DIA_S3">
+        <bpmn:targetRef>S_DS3</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:sendTask id="S_T16" name="Domluvit termín na oddělení pro vnější vztahy">
+      <bpmn:incoming>S_I1</bpmn:incoming>
+      <bpmn:outgoing>S_I2</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:task id="S_T17" name="Uzavřít účastnickou smlouvu">
+      <bpmn:incoming>S_I2</bpmn:incoming>
+      <bpmn:outgoing>S_I3</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_S1">
+        <bpmn:targetRef>S_DO1</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:intermediateCatchEvent id="S_C4" name="Finanční podpora vyplacena">
+      <bpmn:incoming>S_I3</bpmn:incoming>
+      <bpmn:outgoing>S_I4</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_S_C4" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="S_IE5" name="Zahájení studijního pobytu">
+      <bpmn:incoming>S_I4</bpmn:incoming>
+      <bpmn:outgoing>S_I5</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerDef_S_IE5" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="S_T18" name="Absolvovat studijní pobyt">
+      <bpmn:incoming>S_I5</bpmn:incoming>
+      <bpmn:outgoing>S_I6</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_Sv">
+        <bpmn:targetRef>S_DOv</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="S_T19" name="Vyplnit závěrečnou zprávu v aplikaci EU a v databázi DZS">
+      <bpmn:incoming>S_I6</bpmn:incoming>
+      <bpmn:outgoing>S_I7</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_Sz">
+        <bpmn:targetRef>S_DOz</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:sendTask id="S_T20" name="Odevzdat doklady na oddělení pro vnější vztahy">
+      <bpmn:incoming>S_I7</bpmn:incoming>
+      <bpmn:outgoing>S_I8</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="S_End" name="Doklady odevzdány">
+      <bpmn:incoming>S_I8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="S_Tc" name="Opatřit doklad o znalosti jazyka">
+      <bpmn:incoming>S_P1d</bpmn:incoming>
+      <bpmn:outgoing>S_P2d</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_Sc">
+        <bpmn:targetRef>S_DOc</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:dataObjectReference id="S_DOd" name="Výpis studijních výsledků" dataObjectRef="DataObject_S_DOd" />
+    <bpmn:dataObject id="DataObject_S_DOd" />
+    <bpmn:boundaryEvent id="S_B1" name="Termín pro nahrání dokumentů uplynul" attachedToRef="S_T9">
+      <bpmn:outgoing>S_FB</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerDef_S_B1" />
+    </bpmn:boundaryEvent>
+    <bpmn:sequenceFlow id="S_F1" sourceRef="S_Start" targetRef="S_T1" />
+    <bpmn:sequenceFlow id="S_F2" sourceRef="S_T1" targetRef="S_T2" />
+    <bpmn:sequenceFlow id="S_F3" sourceRef="S_T2" targetRef="S_T3" />
+    <bpmn:sequenceFlow id="S_F4" sourceRef="S_T3" targetRef="S_T4" />
+    <bpmn:sequenceFlow id="S_F5" sourceRef="S_T4" targetRef="S_P1" />
+    <bpmn:sequenceFlow id="S_P1a" sourceRef="S_P1" targetRef="S_Td" />
+    <bpmn:sequenceFlow id="S_P1b" sourceRef="S_P1" targetRef="S_Ta" />
+    <bpmn:sequenceFlow id="S_P1c" sourceRef="S_P1" targetRef="S_Tb" />
+    <bpmn:sequenceFlow id="S_P1d" sourceRef="S_P1" targetRef="S_Tc" />
+    <bpmn:sequenceFlow id="S_Fd" sourceRef="S_Td" targetRef="S_Cd" />
+    <bpmn:sequenceFlow id="S_P2a" sourceRef="S_Cd" targetRef="S_P2" />
+    <bpmn:sequenceFlow id="S_P2b" sourceRef="S_Ta" targetRef="S_P2" />
+    <bpmn:sequenceFlow id="S_P2c" sourceRef="S_Tb" targetRef="S_P2" />
+    <bpmn:sequenceFlow id="S_P2d" sourceRef="S_Tc" targetRef="S_P2" />
+    <bpmn:sequenceFlow id="S_F9" sourceRef="S_P2" targetRef="S_T9" />
+    <bpmn:sequenceFlow id="S_F10" sourceRef="S_T9" targetRef="S_C1" />
+    <bpmn:sequenceFlow id="S_F11" sourceRef="S_C1" targetRef="S_G1" />
+    <bpmn:sequenceFlow id="S_F12" name="Ano" sourceRef="S_G1" targetRef="S_T10">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=zarazen = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="S_F13" name="Ne" sourceRef="S_G1" targetRef="S_E2">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=zarazen = false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="S_H1" sourceRef="S_T10" targetRef="S_T11" />
+    <bpmn:sequenceFlow id="S_H2" sourceRef="S_T11" targetRef="S_T12" />
+    <bpmn:sequenceFlow id="S_H3" sourceRef="S_T12" targetRef="S_T13" />
+    <bpmn:sequenceFlow id="S_H4" sourceRef="S_T13" targetRef="S_C2" />
+    <bpmn:sequenceFlow id="S_H5" sourceRef="S_C2" targetRef="S_T14" />
+    <bpmn:sequenceFlow id="S_H6" sourceRef="S_T14" targetRef="S_C3" />
+    <bpmn:sequenceFlow id="S_H7" sourceRef="S_C3" targetRef="S_G2" />
+    <bpmn:sequenceFlow id="S_F14" name="Ano" sourceRef="S_G2" targetRef="S_T15">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=prijat = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="S_F15" name="Ne" sourceRef="S_G2" targetRef="S_E3">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=prijat = false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="S_I1" sourceRef="S_T15" targetRef="S_T16" />
+    <bpmn:sequenceFlow id="S_I2" sourceRef="S_T16" targetRef="S_T17" />
+    <bpmn:sequenceFlow id="S_I3" sourceRef="S_T17" targetRef="S_C4" />
+    <bpmn:sequenceFlow id="S_I4" sourceRef="S_C4" targetRef="S_IE5" />
+    <bpmn:sequenceFlow id="S_I5" sourceRef="S_IE5" targetRef="S_T18" />
+    <bpmn:sequenceFlow id="S_I6" sourceRef="S_T18" targetRef="S_T19" />
+    <bpmn:sequenceFlow id="S_I7" sourceRef="S_T19" targetRef="S_T20" />
+    <bpmn:sequenceFlow id="S_I8" sourceRef="S_T20" targetRef="S_End" />
+    <bpmn:sequenceFlow id="S_FB" sourceRef="S_B1" targetRef="S_E1" />
+    <bpmn:dataStoreReference id="S_DS1" name="IS/STAG" />
+    <bpmn:dataObjectReference id="S_DOb" name="Motivační dopis" dataObjectRef="DataObject_S_DOb" />
+    <bpmn:dataObject id="DataObject_S_DOb" />
+    <bpmn:dataObjectReference id="S_DOc" name="Doklad o znalosti jazyka" dataObjectRef="DataObject_S_DOc" />
+    <bpmn:dataObject id="DataObject_S_DOc" />
+    <bpmn:dataObjectReference id="S_DOa" name="Přihláška s čestným prohlášením" dataObjectRef="DataObject_S_DOa" />
+    <bpmn:dataObject id="DataObject_S_DOa" />
+    <bpmn:endEvent id="S_E1" name="Přihláška nebyla podána">
+      <bpmn:incoming>S_FB</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:dataStoreReference id="S_DS2" name="IS/STAG" />
+    <bpmn:dataStoreReference id="S_DS3" name="IS/STAG" />
+    <bpmn:dataObjectReference id="S_DO1" name="Účastnická smlouva" dataObjectRef="DataObject_S_DO1" />
+    <bpmn:dataObject id="DataObject_S_DO1" />
+    <bpmn:dataObjectReference id="S_DOz" name="Závěrečná zpráva" dataObjectRef="DataObject_S_DOz" />
+    <bpmn:dataObject id="DataObject_S_DOz" />
+    <bpmn:dataObjectReference id="S_DOv" name="Potvrzení termínu pobytu a výpis výsledků" dataObjectRef="DataObject_S_DOv" />
+    <bpmn:dataObject id="DataObject_S_DOv" />
+  </bpmn:process>
+  <bpmn:process id="Process_Participant_Fakulta" name="Vyřizování studijního pobytu v zahraničí – PřF UJEP" isExecutable="false">
+    <bpmn:intermediateCatchEvent id="F_IE1" name="Termín pro nahrání dokumentů uplynul">
+      <bpmn:incoming>F_F1</bpmn:incoming>
+      <bpmn:outgoing>F_F2</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerDef_F_IE1" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="F_T1" name="Zpracovat přihlášky v IS/STAG">
+      <bpmn:incoming>F_F2</bpmn:incoming>
+      <bpmn:outgoing>F_F3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="F_T2" name="Stanovit pořadí přihlášek podle bonifikačních bodů">
+      <bpmn:incoming>F_F3</bpmn:incoming>
+      <bpmn:outgoing>F_F4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="F_G" name="Je přihláška mezi prvními pěti?">
+      <bpmn:incoming>F_F4</bpmn:incoming>
+      <bpmn:outgoing>F_F5</bpmn:outgoing>
+      <bpmn:outgoing>F_F6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="F_T3" name="Oznámit studentovi zařazení do plánu výjezdů">
+      <bpmn:incoming>F_F5</bpmn:incoming>
+      <bpmn:outgoing>F_F7</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="F_E1" name="Přihláška zařazena do plánu výjezdů">
+      <bpmn:incoming>F_F7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="F_Start" name="Výběrové řízení vyhlášeno">
+      <bpmn:outgoing>F_F1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="F_F1" sourceRef="F_Start" targetRef="F_IE1" />
+    <bpmn:sequenceFlow id="F_F2" sourceRef="F_IE1" targetRef="F_T1" />
+    <bpmn:sequenceFlow id="F_F3" sourceRef="F_T1" targetRef="F_T2" />
+    <bpmn:sequenceFlow id="F_F4" sourceRef="F_T2" targetRef="F_G" />
+    <bpmn:sequenceFlow id="F_F5" name="Ano" sourceRef="F_G" targetRef="F_T3">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=mezi_prvnimi_peti = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F_F6" name="Ne" sourceRef="F_G" targetRef="F_T4">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=mezi_prvnimi_peti = false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F_F7" sourceRef="F_T3" targetRef="F_E1" />
+    <bpmn:sendTask id="F_T4" name="Postoupit přihlášku oddělení pro vnější vztahy">
+      <bpmn:incoming>F_F6</bpmn:incoming>
+      <bpmn:outgoing>F_F8</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="F_E2" name="Přihláška postoupena">
+      <bpmn:incoming>F_F8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F_F8" sourceRef="F_T4" targetRef="F_E2" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_P31">
+    <bpmndi:BPMNPlane id="BPMNPlane_P31" bpmnElement="Collaboration_P31">
+      <bpmndi:BPMNShape id="Participant_KatKoord_di" bpmnElement="Participant_KatKoord" isHorizontal="true">
+        <dc:Bounds x="160" y="190" width="7935" height="318" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="KK_S1_di" bpmnElement="KK_S1" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="476" y="387" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="450" y="358" width="89" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="KK_T1_di" bpmnElement="KK_T1" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="657" y="365" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="KK_E1_di" bpmnElement="KK_E1" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="912" y="387" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="880" y="428" width="101" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="KK_S2_di" bpmnElement="KK_S2" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="4512" y="387" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4489" y="342" width="81" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="KK_T2_di" bpmnElement="KK_T2" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="4694" y="365" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="KK_E2_di" bpmnElement="KK_E2" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="4949" y="387" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4924" y="428" width="86" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="KK_F1_di" bpmnElement="KK_F1">
+        <di:waypoint x="512" y="405" />
+        <di:waypoint x="657" y="405" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="KK_F2_di" bpmnElement="KK_F2">
+        <di:waypoint x="767" y="405" />
+        <di:waypoint x="912" y="405" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="KK_G1_di" bpmnElement="KK_G1">
+        <di:waypoint x="4548" y="405" />
+        <di:waypoint x="4694" y="405" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="KK_G2_di" bpmnElement="KK_G2">
+        <di:waypoint x="4804" y="405" />
+        <di:waypoint x="4949" y="405" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Participant_FakKoord_di" bpmnElement="Participant_FakKoord" isHorizontal="true">
+        <dc:Bounds x="160" y="538" width="7935" height="304" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FK_S1_di" bpmnElement="FK_S1" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="694" y="732" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="668" y="702" width="89" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FK_T1_di" bpmnElement="FK_T1" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="875" y="710" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FK_E1_di" bpmnElement="FK_E1" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="1131" y="732" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1099" y="773" width="101" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FK_S2_di" bpmnElement="FK_S2" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="4949" y="702" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4922" y="668" width="91" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FK_T2_di" bpmnElement="FK_T2" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="5130" y="680" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FK_T3_di" bpmnElement="FK_T3" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="5349" y="680" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FK_T4_di" bpmnElement="FK_T4" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="5786" y="680" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FK_E2_di" bpmnElement="FK_E2" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="6030" y="702" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6008" y="743" width="81" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="FK_F1_di" bpmnElement="FK_F1">
+        <di:waypoint x="730" y="750" />
+        <di:waypoint x="875" y="750" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FK_F2_di" bpmnElement="FK_F2">
+        <di:waypoint x="985" y="750" />
+        <di:waypoint x="1131" y="750" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FK_G1_di" bpmnElement="FK_G1">
+        <di:waypoint x="4985" y="720" />
+        <di:waypoint x="5130" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FK_G2_di" bpmnElement="FK_G2">
+        <di:waypoint x="5240" y="720" />
+        <di:waypoint x="5349" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FK_G3_di" bpmnElement="FK_G3">
+        <di:waypoint x="5459" y="720" />
+        <di:waypoint x="5786" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FK_G4_di" bpmnElement="FK_G4">
+        <di:waypoint x="5896" y="720" />
+        <di:waypoint x="6030" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Participant_StudOdd_di" bpmnElement="Participant_StudOdd" isHorizontal="true">
+        <dc:Bounds x="160" y="872" width="7935" height="233" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SO_S_di" bpmnElement="SO_S" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="1522" y="992" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1505" y="946" width="71" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SO_T_di" bpmnElement="SO_T" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="1692" y="970" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SO_E_di" bpmnElement="SO_E" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="1936" y="992" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1924" y="1033" width="60" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SO_F1_di" bpmnElement="SO_F1">
+        <di:waypoint x="1558" y="1010" />
+        <di:waypoint x="1692" y="1010" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SO_F2_di" bpmnElement="SO_F2">
+        <di:waypoint x="1802" y="1010" />
+        <di:waypoint x="1936" y="1010" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Participant_Rektorat_di" bpmnElement="Participant_Rektorat" isHorizontal="true">
+        <dc:Bounds x="160" y="1135" width="7935" height="284" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_S1_di" bpmnElement="R_S1" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="2776" y="1298" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2740" y="1279" width="106" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_T1_di" bpmnElement="R_T1" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="2957" y="1276" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_T2_di" bpmnElement="R_T2" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="3175" y="1276" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_T3_di" bpmnElement="R_T3" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="3394" y="1276" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_E1_di" bpmnElement="R_E1" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="3638" y="1298" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3610" y="1339" width="93" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_S2_di" bpmnElement="R_S2" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="6248" y="1298" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6227" y="1257" width="78" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_T4_di" bpmnElement="R_T4" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="6430" y="1276" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_T5_di" bpmnElement="R_T5" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="6648" y="1276" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_C1_di" bpmnElement="R_C1" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="7525" y="1298" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="7500" y="1269" width="85" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_T6_di" bpmnElement="R_T6" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="7706" y="1276" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_E2_di" bpmnElement="R_E2" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="7950" y="1298" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="7923" y="1339" width="90" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="R_F1_di" bpmnElement="R_F1">
+        <di:waypoint x="2812" y="1316" />
+        <di:waypoint x="2957" y="1316" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R_F2_di" bpmnElement="R_F2">
+        <di:waypoint x="3067" y="1316" />
+        <di:waypoint x="3175" y="1316" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R_F3_di" bpmnElement="R_F3">
+        <di:waypoint x="3285" y="1316" />
+        <di:waypoint x="3394" y="1316" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R_F4_di" bpmnElement="R_F4">
+        <di:waypoint x="3504" y="1316" />
+        <di:waypoint x="3638" y="1316" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R_G1_di" bpmnElement="R_G1">
+        <di:waypoint x="6284" y="1316" />
+        <di:waypoint x="6430" y="1316" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R_G2_di" bpmnElement="R_G2">
+        <di:waypoint x="6540" y="1316" />
+        <di:waypoint x="6648" y="1316" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R_G3_di" bpmnElement="R_G3">
+        <di:waypoint x="6758" y="1316" />
+        <di:waypoint x="7525" y="1316" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R_G4_di" bpmnElement="R_G4">
+        <di:waypoint x="7561" y="1316" />
+        <di:waypoint x="7706" y="1316" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="R_G5_di" bpmnElement="R_G5">
+        <di:waypoint x="7816" y="1316" />
+        <di:waypoint x="7950" y="1316" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Participant_Student_di" bpmnElement="Participant_Student" isHorizontal="true">
+        <dc:Bounds x="160" y="1449" width="7935" height="853" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Start_di" bpmnElement="S_Start" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="280" y="1899" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="248" y="1940" width="100" height="53" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T1_di" bpmnElement="S_T1" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="438" y="1877" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T2_di" bpmnElement="S_T2" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="657" y="1877" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T3_di" bpmnElement="S_T3" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="875" y="1877" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T4_di" bpmnElement="S_T4" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="1094" y="1877" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_P1_di" bpmnElement="S_P1" bioc:stroke="#6b3c00" bioc:fill="#ffe0b2" color:background-color="#ffe0b2" color:border-color="#6b3c00">
+        <dc:Bounds x="1308" y="1892" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Td_di" bpmnElement="S_Td" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="1485" y="1532" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Cd_di" bpmnElement="S_Cd" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="1729" y="1554" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1704" y="1595" width="86" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Ta_di" bpmnElement="S_Ta" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="1485" y="1705" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Tb_di" bpmnElement="S_Tb" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="1485" y="1877" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_P2_di" bpmnElement="S_P2" bioc:stroke="#6b3c00" bioc:fill="#ffe0b2" color:background-color="#ffe0b2" color:border-color="#6b3c00">
+        <dc:Bounds x="1929" y="1892" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T9_di" bpmnElement="S_T9" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="2106" y="1877" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_C1_di" bpmnElement="S_C1" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="3431" y="1899" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3334" y="1880" width="105" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_G1_di" bpmnElement="S_G1" isMarkerVisible="true" bioc:stroke="#6b3c00" bioc:fill="#ffe0b2" color:background-color="#ffe0b2" color:border-color="#6b3c00">
+        <dc:Bounds x="3631" y="1892" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3600" y="1860" width="112" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_E2_di" bpmnElement="S_E2" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="3638" y="2071" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3601" y="2113" width="110" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T10_di" bpmnElement="S_T10" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="3819" y="1877" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T11_di" bpmnElement="S_T11" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="4038" y="1877" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T12_di" bpmnElement="S_T12" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="4256" y="1877" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_DOp_di" bpmnElement="S_DOp" bioc:stroke="#5b176d" bioc:fill="#e1bee7" color:background-color="#e1bee7" color:border-color="#5b176d">
+        <dc:Bounds x="4230" y="2024" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4208" y="2079" width="81" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_DOf_di" bpmnElement="S_DOf" bioc:stroke="#5b176d" bioc:fill="#e1bee7" color:background-color="#e1bee7" color:border-color="#5b176d">
+        <dc:Bounds x="4362" y="2024" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4341" y="2079" width="79" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T13_di" bpmnElement="S_T13" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="4475" y="1877" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_C2_di" bpmnElement="S_C2" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="4730" y="1899" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4694" y="1940" width="109" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T14_di" bpmnElement="S_T14" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="4912" y="1877" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_C3_di" bpmnElement="S_C3" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="5604" y="1899" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5572" y="1940" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_G2_di" bpmnElement="S_G2" isMarkerVisible="true" bioc:stroke="#6b3c00" bioc:fill="#ffe0b2" color:background-color="#ffe0b2" color:border-color="#6b3c00">
+        <dc:Bounds x="5804" y="1892" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5788" y="1846" width="85" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_E3_di" bpmnElement="S_E3" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="5812" y="2071" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5777" y="2113" width="106" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T15_di" bpmnElement="S_T15" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="5993" y="1877" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T16_di" bpmnElement="S_T16" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="6211" y="1877" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T17_di" bpmnElement="S_T17" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="6430" y="1877" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_C4_di" bpmnElement="S_C4" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="6685" y="1899" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6660" y="1940" width="86" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_IE5_di" bpmnElement="S_IE5" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="6881" y="1899" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6853" y="1940" width="93" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T18_di" bpmnElement="S_T18" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="7051" y="1877" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T19_di" bpmnElement="S_T19" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="7269" y="1877" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T20_di" bpmnElement="S_T20" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="7488" y="1877" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_End_di" bpmnElement="S_End" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="7732" y="1899" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="7702" y="1940" width="97" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Tc_di" bpmnElement="S_Tc" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="1485" y="2049" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_DOd_di" bpmnElement="S_DOd" bioc:stroke="#5b176d" bioc:fill="#e1bee7" color:background-color="#e1bee7" color:border-color="#5b176d">
+        <dc:Bounds x="1832" y="1489" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1861" y="1494" width="77" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_DS1_di" bpmnElement="S_DS1" bioc:stroke="#5b176d" bioc:fill="#e1bee7" color:background-color="#e1bee7" color:border-color="#5b176d">
+        <dc:Bounds x="1124" y="1785" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1128" y="1767" width="43" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_DOb_di" bpmnElement="S_DOb" bioc:stroke="#5b176d" bioc:fill="#e1bee7" color:background-color="#e1bee7" color:border-color="#5b176d">
+        <dc:Bounds x="1662" y="1835" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1641" y="1819" width="77" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_DOc_di" bpmnElement="S_DOc" bioc:stroke="#5b176d" bioc:fill="#e1bee7" color:background-color="#e1bee7" color:border-color="#5b176d">
+        <dc:Bounds x="1662" y="2005" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1638" y="1976" width="84" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_DOa_di" bpmnElement="S_DOa" bioc:stroke="#5b176d" bioc:fill="#e1bee7" color:background-color="#e1bee7" color:border-color="#5b176d">
+        <dc:Bounds x="1662" y="1662" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1702" y="1670" width="61" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_E1_di" bpmnElement="S_E1" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="2143" y="2112" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2121" y="2153" width="81" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_DS2_di" bpmnElement="S_DS2" bioc:stroke="#5b176d" bioc:fill="#e1bee7" color:background-color="#e1bee7" color:border-color="#5b176d">
+        <dc:Bounds x="4068" y="2024" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4072" y="2080" width="43" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_DS3_di" bpmnElement="S_DS3" bioc:stroke="#5b176d" bioc:fill="#e1bee7" color:background-color="#e1bee7" color:border-color="#5b176d">
+        <dc:Bounds x="6023" y="2024" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6027" y="2077" width="43" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_DO1_di" bpmnElement="S_DO1" bioc:stroke="#5b176d" bioc:fill="#e1bee7" color:background-color="#e1bee7" color:border-color="#5b176d">
+        <dc:Bounds x="6467" y="2005" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6436" y="2060" width="98" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_DOz_di" bpmnElement="S_DOz" bioc:stroke="#5b176d" bioc:fill="#e1bee7" color:background-color="#e1bee7" color:border-color="#5b176d">
+        <dc:Bounds x="7306" y="2015" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="7280" y="2070" width="89" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_DOv_di" bpmnElement="S_DOv" bioc:stroke="#5b176d" bioc:fill="#e1bee7" color:background-color="#e1bee7" color:border-color="#5b176d">
+        <dc:Bounds x="7088" y="2005" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6990" y="2010" width="87" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_B1_di" bpmnElement="S_B1" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="2143" y="1945" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2164" y="1969" width="93" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="S_F1_di" bpmnElement="S_F1">
+        <di:waypoint x="316" y="1917" />
+        <di:waypoint x="438" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_F2_di" bpmnElement="S_F2">
+        <di:waypoint x="548" y="1917" />
+        <di:waypoint x="657" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_F3_di" bpmnElement="S_F3">
+        <di:waypoint x="767" y="1917" />
+        <di:waypoint x="875" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_F4_di" bpmnElement="S_F4">
+        <di:waypoint x="985" y="1917" />
+        <di:waypoint x="1094" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_F5_di" bpmnElement="S_F5">
+        <di:waypoint x="1204" y="1917" />
+        <di:waypoint x="1308" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_P1a_di" bpmnElement="S_P1a">
+        <di:waypoint x="1333" y="1892" />
+        <di:waypoint x="1333" y="1572" />
+        <di:waypoint x="1485" y="1572" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_P1b_di" bpmnElement="S_P1b">
+        <di:waypoint x="1333" y="1892" />
+        <di:waypoint x="1333" y="1745" />
+        <di:waypoint x="1485" y="1745" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_P1c_di" bpmnElement="S_P1c">
+        <di:waypoint x="1358" y="1917" />
+        <di:waypoint x="1485" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_P1d_di" bpmnElement="S_P1d">
+        <di:waypoint x="1333" y="1942" />
+        <di:waypoint x="1333" y="2089" />
+        <di:waypoint x="1485" y="2089" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_Fd_di" bpmnElement="S_Fd">
+        <di:waypoint x="1595" y="1572" />
+        <di:waypoint x="1729" y="1572" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_P2a_di" bpmnElement="S_P2a">
+        <di:waypoint x="1765" y="1572" />
+        <di:waypoint x="1954" y="1572" />
+        <di:waypoint x="1954" y="1892" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_P2b_di" bpmnElement="S_P2b">
+        <di:waypoint x="1595" y="1745" />
+        <di:waypoint x="1954" y="1745" />
+        <di:waypoint x="1954" y="1892" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_P2c_di" bpmnElement="S_P2c">
+        <di:waypoint x="1595" y="1917" />
+        <di:waypoint x="1929" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_P2d_di" bpmnElement="S_P2d">
+        <di:waypoint x="1595" y="2089" />
+        <di:waypoint x="1954" y="2089" />
+        <di:waypoint x="1954" y="1942" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_F9_di" bpmnElement="S_F9">
+        <di:waypoint x="1979" y="1917" />
+        <di:waypoint x="2106" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_F10_di" bpmnElement="S_F10">
+        <di:waypoint x="2216" y="1917" />
+        <di:waypoint x="3431" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_F11_di" bpmnElement="S_F11">
+        <di:waypoint x="3467" y="1917" />
+        <di:waypoint x="3631" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_F12_di" bpmnElement="S_F12">
+        <di:waypoint x="3681" y="1917" />
+        <di:waypoint x="3819" y="1917" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3737" y="1899" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_F13_di" bpmnElement="S_F13">
+        <di:waypoint x="3656" y="1942" />
+        <di:waypoint x="3656" y="2071" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3662" y="1993" width="15" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_H1_di" bpmnElement="S_H1">
+        <di:waypoint x="3929" y="1917" />
+        <di:waypoint x="4038" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_H2_di" bpmnElement="S_H2">
+        <di:waypoint x="4148" y="1917" />
+        <di:waypoint x="4256" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_H3_di" bpmnElement="S_H3">
+        <di:waypoint x="4366" y="1917" />
+        <di:waypoint x="4475" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_H4_di" bpmnElement="S_H4">
+        <di:waypoint x="4585" y="1917" />
+        <di:waypoint x="4730" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_H5_di" bpmnElement="S_H5">
+        <di:waypoint x="4766" y="1917" />
+        <di:waypoint x="4912" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_H6_di" bpmnElement="S_H6">
+        <di:waypoint x="5022" y="1917" />
+        <di:waypoint x="5604" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_H7_di" bpmnElement="S_H7">
+        <di:waypoint x="5640" y="1917" />
+        <di:waypoint x="5804" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_F14_di" bpmnElement="S_F14">
+        <di:waypoint x="5854" y="1917" />
+        <di:waypoint x="5993" y="1917" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5910" y="1900" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_F15_di" bpmnElement="S_F15">
+        <di:waypoint x="5830" y="1942" />
+        <di:waypoint x="5830" y="2071" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5838" y="1993" width="15" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_I1_di" bpmnElement="S_I1">
+        <di:waypoint x="6103" y="1917" />
+        <di:waypoint x="6211" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_I2_di" bpmnElement="S_I2">
+        <di:waypoint x="6321" y="1917" />
+        <di:waypoint x="6430" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_I3_di" bpmnElement="S_I3">
+        <di:waypoint x="6540" y="1917" />
+        <di:waypoint x="6685" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_I4_di" bpmnElement="S_I4">
+        <di:waypoint x="6721" y="1917" />
+        <di:waypoint x="6881" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_I5_di" bpmnElement="S_I5">
+        <di:waypoint x="6917" y="1917" />
+        <di:waypoint x="7051" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_I6_di" bpmnElement="S_I6">
+        <di:waypoint x="7161" y="1917" />
+        <di:waypoint x="7269" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_I7_di" bpmnElement="S_I7">
+        <di:waypoint x="7379" y="1917" />
+        <di:waypoint x="7488" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_I8_di" bpmnElement="S_I8">
+        <di:waypoint x="7598" y="1917" />
+        <di:waypoint x="7732" y="1917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="S_FB_di" bpmnElement="S_FB">
+        <di:waypoint x="2161" y="1981" />
+        <di:waypoint x="2161" y="2112" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Participant_Fakulta_di" bpmnElement="Participant_Fakulta" isHorizontal="true">
+        <dc:Bounds x="160" y="2332" width="7935" height="535" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_IE1_di" bpmnElement="F_IE1" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="2143" y="2566" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2115" y="2608" width="93" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_T1_di" bpmnElement="F_T1" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="2313" y="2544" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_T2_di" bpmnElement="F_T2" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="2532" y="2544" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_G_di" bpmnElement="F_G" isMarkerVisible="true" bioc:stroke="#6b3c00" bioc:fill="#ffe0b2" color:background-color="#ffe0b2" color:border-color="#6b3c00">
+        <dc:Bounds x="2768" y="2560" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2752" y="2616" width="85" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_T3_di" bpmnElement="F_T3" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="3394" y="2544" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_E1_di" bpmnElement="F_E1" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="3638" y="2566" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3602" y="2608" width="109" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_Start_di" bpmnElement="F_Start" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="1959" y="2566" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1938" y="2608" width="78" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_T4_di" bpmnElement="F_T4" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="2738" y="2380" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_E2_di" bpmnElement="F_E2" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="2994" y="2402" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2959" y="2443" width="106" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F_F1_di" bpmnElement="F_F1">
+        <di:waypoint x="1995" y="2584" />
+        <di:waypoint x="2143" y="2584" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_F2_di" bpmnElement="F_F2">
+        <di:waypoint x="2179" y="2584" />
+        <di:waypoint x="2313" y="2584" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_F3_di" bpmnElement="F_F3">
+        <di:waypoint x="2423" y="2584" />
+        <di:waypoint x="2532" y="2584" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_F4_di" bpmnElement="F_F4">
+        <di:waypoint x="2642" y="2584" />
+        <di:waypoint x="2768" y="2584" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_F5_di" bpmnElement="F_F5">
+        <di:waypoint x="2818" y="2584" />
+        <di:waypoint x="3394" y="2584" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2887" y="2565" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_F6_di" bpmnElement="F_F6">
+        <di:waypoint x="2794" y="2561" />
+        <di:waypoint x="2794" y="2460" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2802" y="2508" width="15" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_F7_di" bpmnElement="F_F7">
+        <di:waypoint x="3504" y="2584" />
+        <di:waypoint x="3638" y="2584" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_F8_di" bpmnElement="F_F8">
+        <di:waypoint x="2848" y="2420" />
+        <di:waypoint x="2994" y="2420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Participant_Zahranicni_di" bpmnElement="Participant_Zahranicni" isHorizontal="true">
+        <dc:Bounds x="5260" y="80" width="510" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Assoc_A_KK_di" bpmnElement="Assoc_A_KK">
+        <di:waypoint x="4748" y="365" />
+        <di:waypoint x="4748" y="323" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_LA_di" bpmnElement="Assoc_A_LA">
+        <di:waypoint x="6048" y="1877" />
+        <di:waypoint x="6048" y="1830" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_Ucast_di" bpmnElement="Assoc_A_Ucast">
+        <di:waypoint x="6485" y="1877" />
+        <di:waypoint x="6485" y="1830" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_Zero_di" bpmnElement="Assoc_A_Zero">
+        <di:waypoint x="6485" y="1276" />
+        <di:waypoint x="6485" y="1243" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_Kontrola_di" bpmnElement="Assoc_A_Kontrola">
+        <di:waypoint x="7761" y="1276" />
+        <di:waypoint x="7761" y="1243" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_Zprava_di" bpmnElement="Assoc_A_Zprava">
+        <di:waypoint x="7324" y="1877" />
+        <di:waypoint x="7324" y="1822" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_Pobyt_di" bpmnElement="Assoc_A_Pobyt">
+        <di:waypoint x="7070" y="1877" />
+        <di:waypoint x="7070" y="1822" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_Potvrzeni_di" bpmnElement="Assoc_A_Potvrzeni">
+        <di:waypoint x="7106" y="2055" />
+        <di:waypoint x="7106" y="2130" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="A_SO_di" bpmnElement="A_SO">
+        <dc:Bounds x="1648" y="905" width="210" height="30" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_Rozh_di" bpmnElement="A_Rozh">
+        <dc:Bounds x="2903" y="1190" width="207" height="43" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_Prihl_di" bpmnElement="A_Prihl">
+        <dc:Bounds x="1014" y="2014" width="266" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_Jazyk_di" bpmnElement="A_Jazyk">
+        <dc:Bounds x="1453" y="2160" width="357" height="100" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_Nahrat_di" bpmnElement="A_Nahrat">
+        <dc:Bounds x="2020" y="1744" width="560" height="86" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_Plan_di" bpmnElement="A_Plan">
+        <dc:Bounds x="3593" y="1693" width="560" height="106" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_Protokol_di" bpmnElement="A_Protokol">
+        <dc:Bounds x="4210" y="1810" width="220" height="30" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_Predat_di" bpmnElement="A_Predat">
+        <dc:Bounds x="4855" y="1995" width="350" height="43" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_Odevzdat_di" bpmnElement="A_Odevzdat">
+        <dc:Bounds x="7426" y="2009" width="430" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_Vyhl_di" bpmnElement="A_Vyhl">
+        <dc:Bounds x="1901" y="2480" width="211.48073098852157" height="43" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_Bonif_di" bpmnElement="A_Bonif">
+        <dc:Bounds x="2471" y="2670" width="301.27632808137565" height="158" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_KontaktKK_di" bpmnElement="A_KontaktKK">
+        <dc:Bounds x="639" y="243" width="241" height="86" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_KontaktFK_di" bpmnElement="A_KontaktFK">
+        <dc:Bounds x="858" y="570" width="242" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DIA_S1_di" bpmnElement="DIA_S1">
+        <di:waypoint x="1149" y="1877" />
+        <di:waypoint x="1149" y="1835" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_Sd_di" bpmnElement="DOA_Sd">
+        <di:waypoint x="1760" y="1559" />
+        <di:waypoint x="1832" y="1520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_Sa_di" bpmnElement="DOA_Sa">
+        <di:waypoint x="1593" y="1709" />
+        <di:waypoint x="1662" y="1688" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_Sb_di" bpmnElement="DOA_Sb">
+        <di:waypoint x="1594" y="1882" />
+        <di:waypoint x="1662" y="1861" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_S2_di" bpmnElement="DIA_S2">
+        <di:waypoint x="4093" y="1957" />
+        <di:waypoint x="4093" y="2024" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_Sp_di" bpmnElement="DOA_Sp">
+        <di:waypoint x="4272" y="1957" />
+        <di:waypoint x="4248" y="2024" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_Sf_di" bpmnElement="DOA_Sf">
+        <di:waypoint x="4352" y="1957" />
+        <di:waypoint x="4380" y="2024" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_S3_di" bpmnElement="DIA_S3">
+        <di:waypoint x="6048" y="1957" />
+        <di:waypoint x="6048" y="2024" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_S1_di" bpmnElement="DOA_S1">
+        <di:waypoint x="6485" y="1957" />
+        <di:waypoint x="6485" y="2005" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_Sv_di" bpmnElement="DOA_Sv">
+        <di:waypoint x="7106" y="1957" />
+        <di:waypoint x="7106" y="2005" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_Sz_di" bpmnElement="DOA_Sz">
+        <di:waypoint x="7324" y="1957" />
+        <di:waypoint x="7324" y="2015" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_Sc_di" bpmnElement="DOA_Sc">
+        <di:waypoint x="1594" y="2055" />
+        <di:waypoint x="1662" y="2030" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M1_di" bpmnElement="M1">
+        <di:waypoint x="494" y="1877" />
+        <di:waypoint x="494" y="423" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M2_di" bpmnElement="M2">
+        <di:waypoint x="712" y="1877" />
+        <di:waypoint x="712" y="768" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M3_di" bpmnElement="M3">
+        <di:waypoint x="930" y="790" />
+        <di:waypoint x="930" y="1877" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M4_di" bpmnElement="M4">
+        <di:waypoint x="1540" y="1532" />
+        <di:waypoint x="1540" y="1028" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M5_di" bpmnElement="M5">
+        <di:waypoint x="1747" y="1050" />
+        <di:waypoint x="1747" y="1554" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M6_di" bpmnElement="M6">
+        <di:waypoint x="2794" y="2380" />
+        <di:waypoint x="2794" y="1334" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M7_di" bpmnElement="M7">
+        <di:waypoint x="3449" y="1356" />
+        <di:waypoint x="3449" y="1899" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M8_di" bpmnElement="M8">
+        <di:waypoint x="3449" y="2544" />
+        <di:waypoint x="3449" y="1935" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M9_di" bpmnElement="M9">
+        <di:waypoint x="4530" y="1877" />
+        <di:waypoint x="4530" y="423" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M10_di" bpmnElement="M10">
+        <di:waypoint x="4748" y="445" />
+        <di:waypoint x="4748" y="1899" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M11_di" bpmnElement="M11">
+        <di:waypoint x="4967" y="1877" />
+        <di:waypoint x="4967" y="738" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M12_di" bpmnElement="M12">
+        <di:waypoint x="5404" y="680" />
+        <di:waypoint x="5404" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M13_di" bpmnElement="M13">
+        <di:waypoint x="5622" y="140" />
+        <di:waypoint x="5622" y="1899" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M14_di" bpmnElement="M14">
+        <di:waypoint x="6266" y="1877" />
+        <di:waypoint x="6266" y="1334" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M15_di" bpmnElement="M15">
+        <di:waypoint x="6703" y="1356" />
+        <di:waypoint x="6703" y="1899" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M16_di" bpmnElement="M16">
+        <di:waypoint x="7543" y="1877" />
+        <di:waypoint x="7543" y="1334" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_Rozh_di" bpmnElement="Assoc_A_Rozh">
+        <di:waypoint x="3012" y="1276" />
+        <di:waypoint x="3012" y="1233" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_Prihl_di" bpmnElement="Assoc_A_Prihl">
+        <di:waypoint x="1149" y="1957" />
+        <di:waypoint x="1149" y="2014" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_Jazyk_di" bpmnElement="Assoc_A_Jazyk">
+        <di:waypoint x="1540" y="2129" />
+        <di:waypoint x="1540" y="2160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_Nahrat_di" bpmnElement="Assoc_A_Nahrat">
+        <di:waypoint x="2161" y="1877" />
+        <di:waypoint x="2161" y="1830" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_Plan_di" bpmnElement="Assoc_A_Plan">
+        <di:waypoint x="3874" y="1877" />
+        <di:waypoint x="3874" y="1799" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_Protokol_di" bpmnElement="Assoc_A_Protokol">
+        <di:waypoint x="4312" y="1877" />
+        <di:waypoint x="4312" y="1840" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_Predat_di" bpmnElement="Assoc_A_Predat">
+        <di:waypoint x="4967" y="1957" />
+        <di:waypoint x="4967" y="1995" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_Odevzdat_di" bpmnElement="Assoc_A_Odevzdat">
+        <di:waypoint x="7543" y="1957" />
+        <di:waypoint x="7543" y="2009" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_Vyhl_di" bpmnElement="Assoc_A_Vyhl">
+        <di:waypoint x="1977" y="2566" />
+        <di:waypoint x="1977" y="2523" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_Bonif_di" bpmnElement="Assoc_A_Bonif">
+        <di:waypoint x="2586" y="2624" />
+        <di:waypoint x="2586" y="2670" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_KontaktKK_di" bpmnElement="Assoc_A_KontaktKK">
+        <di:waypoint x="712" y="365" />
+        <di:waypoint x="712" y="329" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_KontaktFK_di" bpmnElement="Assoc_A_KontaktFK">
+        <di:waypoint x="930" y="710" />
+        <di:waypoint x="930" y="670" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_SO_di" bpmnElement="Assoc_A_SO">
+        <di:waypoint x="1747" y="970" />
+        <di:waypoint x="1747" y="935" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="A_KK_di" bpmnElement="A_KK">
+        <dc:Bounds x="4629" y="280" width="250" height="43" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_LA_di" bpmnElement="A_LA">
+        <dc:Bounds x="5940" y="1787" width="220" height="43" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_Ucast_di" bpmnElement="A_Ucast">
+        <dc:Bounds x="6335" y="1758" width="326.0983043421369" height="72" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_Zero_di" bpmnElement="A_Zero">
+        <dc:Bounds x="6370" y="1200" width="260" height="43" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_Kontrola_di" bpmnElement="A_Kontrola">
+        <dc:Bounds x="7619" y="1200" width="371" height="43" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_Zprava_di" bpmnElement="A_Zprava">
+        <dc:Bounds x="7240" y="1765" width="250" height="57" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_Pobyt_di" bpmnElement="A_Pobyt">
+        <dc:Bounds x="6890" y="1722" width="320" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_Potvrzeni_di" bpmnElement="A_Potvrzeni">
+        <dc:Bounds x="7030" y="2130" width="610" height="43" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

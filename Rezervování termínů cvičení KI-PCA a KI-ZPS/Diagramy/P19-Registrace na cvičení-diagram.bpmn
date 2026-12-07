@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_P19" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.52.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <bpmn:collaboration id="Collaboration_P19">
+    <bpmn:participant id="Participant_Student" name="Student" processRef="Process_P19_Rezervovani" />
+    <bpmn:textAnnotation id="A_Prihlaseni">
+      <bpmn:text>Stejné přihlašovací údaje jako do IS/STAG.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_Registrace">
+      <bpmn:text>Tlačítko „Rezervujte nyní“.
+Na jedno cvičení nejvýše jeden termín.
+Nevybírat časově překrývající se termíny.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_CekaciListina">
+      <bpmn:text>Uvolní-li se místo (jiný student zruší rezervaci), systém studenta zapíše automaticky.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_Odebrat">
+      <bpmn:text>Tlačítko „Zrušení rezervace“.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="A_Zrusit">
+      <bpmn:text>Tlačítko „Zrušení rezervace“.
+Nejpozději čtyři hodiny před zahájením termínu.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="TextAnnotation_1wt0fyy">
+      <bpmn:text>KI/(K)PCA: https://kacer.ujep.cz/mod/booking/view.php?id=277
+KI/(K)ZPS: https://kacer.ujep.cz/course/view.php?id=101</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Assoc_A_CekaciListina" associationDirection="None" sourceRef="IE_PredZahajenim" targetRef="A_CekaciListina" />
+    <bpmn:association id="Assoc_A_Odebrat" associationDirection="None" sourceRef="T8_Odebrat" targetRef="A_Odebrat" />
+    <bpmn:association id="Association_1nhactg" associationDirection="None" sourceRef="T1_OtevritOdkaz" targetRef="TextAnnotation_1wt0fyy" />
+    <bpmn:association id="Assoc_A_Prihlaseni" associationDirection="None" sourceRef="T2_Prihlasit" targetRef="A_Prihlaseni" />
+    <bpmn:association id="Assoc_A_Registrace" associationDirection="None" sourceRef="T5_Registrovat" targetRef="A_Registrace" />
+    <bpmn:association id="Assoc_A_Zrusit" associationDirection="None" sourceRef="T9_ZrusitRez" targetRef="A_Zrusit" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_P19_Rezervovani" name="Rezervování termínů cvičení KI/PCA a KI/ZPS" isExecutable="false">
+    <bpmn:startEvent id="Start_P19" name="Student potřebuje absolvovat cvičení předmětu KI/PCA nebo KI/ZPS">
+      <bpmn:outgoing>F01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="T1_OtevritOdkaz" name="Otevřít odkaz na rezervační systém předmětu">
+      <bpmn:incoming>F01</bpmn:incoming>
+      <bpmn:outgoing>F02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T2_Prihlasit" name="Přihlásit se volbou „Přihlásit se pomocí STAGu“">
+      <bpmn:incoming>F02</bpmn:incoming>
+      <bpmn:outgoing>F03</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G1_ZapsanKurz" name="Je student zapsán do kurzu?">
+      <bpmn:incoming>F03</bpmn:incoming>
+      <bpmn:outgoing>F04</bpmn:outgoing>
+      <bpmn:outgoing>F05</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T3_ZapsatKurz" name="Zapsat se do kurzu">
+      <bpmn:incoming>F04</bpmn:incoming>
+      <bpmn:outgoing>F06</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G2_Merge">
+      <bpmn:incoming>F05</bpmn:incoming>
+      <bpmn:incoming>F06</bpmn:incoming>
+      <bpmn:outgoing>F07</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T4_ActiveBookings" name="Přepnout ze záložky „Moje rezervace“ na „Active bookings“">
+      <bpmn:incoming>F07</bpmn:incoming>
+      <bpmn:outgoing>F08</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G3_MergeLoop">
+      <bpmn:incoming>F08</bpmn:incoming>
+      <bpmn:incoming>F20</bpmn:incoming>
+      <bpmn:outgoing>F09</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T5_Registrovat" name="Zaregistrovat se na jeden z vypsaných termínů cvičení">
+      <bpmn:incoming>F09</bpmn:incoming>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+      <bpmn:property id="Property_DIA_Terminy" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_Terminy">
+        <bpmn:sourceRef>DO_Terminy</bpmn:sourceRef>
+        <bpmn:targetRef>Property_DIA_Terminy</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="DOA_Moodle">
+        <bpmn:targetRef>DS_Moodle</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="T6_ZjistitStav" name="Zjistit stav registrace v záložce „Moje rezervace“">
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+      <bpmn:property id="Property_DIA_Moodle_T6" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_Moodle_T6">
+        <bpmn:sourceRef>DS_Moodle</bpmn:sourceRef>
+        <bpmn:targetRef>Property_DIA_Moodle_T6</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G4_Stav" name="Jaký je stav registrace?">
+      <bpmn:incoming>F11</bpmn:incoming>
+      <bpmn:outgoing>F12</bpmn:outgoing>
+      <bpmn:outgoing>F13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="G5_Zustat" name="Zůstat na čekací listině?">
+      <bpmn:incoming>F13</bpmn:incoming>
+      <bpmn:outgoing>F14</bpmn:outgoing>
+      <bpmn:outgoing>F15</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateCatchEvent id="IE_PredZahajenim" name="Před zahájením termínu">
+      <bpmn:incoming>F14</bpmn:incoming>
+      <bpmn:outgoing>F17</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerDef_IE_PredZahajenim">
+        <bpmn:timeDate xsi:type="bpmn:tFormalExpression">=zahajeni_terminu</bpmn:timeDate>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="T7_OveritStav" name="Ověřit stav registrace v záložce „Moje rezervace“">
+      <bpmn:incoming>F17</bpmn:incoming>
+      <bpmn:outgoing>F18</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G8_Misto" name="Získal student místo?">
+      <bpmn:incoming>F18</bpmn:incoming>
+      <bpmn:outgoing>F19</bpmn:outgoing>
+      <bpmn:outgoing>F20</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T8_Odebrat" name="Odebrat se z čekací listiny">
+      <bpmn:incoming>F15</bpmn:incoming>
+      <bpmn:outgoing>F16</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Odebran" name="Student odstraněn z čekací listiny">
+      <bpmn:incoming>F16</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="G6_MergeRez">
+      <bpmn:incoming>F12</bpmn:incoming>
+      <bpmn:incoming>F19</bpmn:incoming>
+      <bpmn:outgoing>F21</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="G7_Zrusit" name="Potřebuje student rezervaci zrušit?">
+      <bpmn:incoming>F21</bpmn:incoming>
+      <bpmn:outgoing>F22</bpmn:outgoing>
+      <bpmn:outgoing>F23</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="End_Rezervovano" name="Termín rezervován">
+      <bpmn:incoming>F22</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="T9_ZrusitRez" name="Zrušit rezervaci">
+      <bpmn:incoming>F23</bpmn:incoming>
+      <bpmn:outgoing>F24</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Zrusena" name="Rezervace zrušena">
+      <bpmn:incoming>F24</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:dataObjectReference id="DO_Terminy" name="Vypsané termíny cvičení s kapacitou" dataObjectRef="DataObject_Terminy" />
+    <bpmn:dataObject id="DataObject_Terminy" />
+    <bpmn:dataStoreReference id="DS_Moodle" name="Rezervační systém katederního Moodlu" />
+    <bpmn:sequenceFlow id="F01" sourceRef="Start_P19" targetRef="T1_OtevritOdkaz" />
+    <bpmn:sequenceFlow id="F02" sourceRef="T1_OtevritOdkaz" targetRef="T2_Prihlasit" />
+    <bpmn:sequenceFlow id="F03" sourceRef="T2_Prihlasit" targetRef="G1_ZapsanKurz" />
+    <bpmn:sequenceFlow id="F04" name="Ne" sourceRef="G1_ZapsanKurz" targetRef="T3_ZapsatKurz">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=zapsan_do_kurzu = false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F05" name="Ano" sourceRef="G1_ZapsanKurz" targetRef="G2_Merge">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=zapsan_do_kurzu = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F06" sourceRef="T3_ZapsatKurz" targetRef="G2_Merge" />
+    <bpmn:sequenceFlow id="F07" sourceRef="G2_Merge" targetRef="T4_ActiveBookings" />
+    <bpmn:sequenceFlow id="F08" sourceRef="T4_ActiveBookings" targetRef="G3_MergeLoop" />
+    <bpmn:sequenceFlow id="F20" name="Ne" sourceRef="G8_Misto" targetRef="G3_MergeLoop">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=misto_ziskano = false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F09" sourceRef="G3_MergeLoop" targetRef="T5_Registrovat" />
+    <bpmn:sequenceFlow id="F10" sourceRef="T5_Registrovat" targetRef="T6_ZjistitStav" />
+    <bpmn:sequenceFlow id="F11" sourceRef="T6_ZjistitStav" targetRef="G4_Stav" />
+    <bpmn:sequenceFlow id="F12" name="Rezervováno" sourceRef="G4_Stav" targetRef="G6_MergeRez">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=stav_registrace = "rezervovano"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F13" name="Čekací listina" sourceRef="G4_Stav" targetRef="G5_Zustat">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=stav_registrace = "cekaci_listina"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F14" name="Ano" sourceRef="G5_Zustat" targetRef="IE_PredZahajenim">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=zustat_na_cekaci_listine = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F15" name="Ne" sourceRef="G5_Zustat" targetRef="T8_Odebrat">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=zustat_na_cekaci_listine = false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F17" sourceRef="IE_PredZahajenim" targetRef="T7_OveritStav" />
+    <bpmn:sequenceFlow id="F18" sourceRef="T7_OveritStav" targetRef="G8_Misto" />
+    <bpmn:sequenceFlow id="F19" name="Ano" sourceRef="G8_Misto" targetRef="G6_MergeRez">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=misto_ziskano = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F16" sourceRef="T8_Odebrat" targetRef="End_Odebran" />
+    <bpmn:sequenceFlow id="F21" sourceRef="G6_MergeRez" targetRef="G7_Zrusit" />
+    <bpmn:sequenceFlow id="F22" name="Ne" sourceRef="G7_Zrusit" targetRef="End_Rezervovano">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=zrusit_rezervaci = false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F23" name="Ano" sourceRef="G7_Zrusit" targetRef="T9_ZrusitRez">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=zrusit_rezervaci = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F24" sourceRef="T9_ZrusitRez" targetRef="End_Zrusena" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_P19">
+    <bpmndi:BPMNPlane id="BPMNPlane_P19" bpmnElement="Collaboration_P19">
+      <bpmndi:BPMNShape id="Participant_Student_di" bpmnElement="Participant_Student" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="3569" height="1092" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_P19_di" bpmnElement="Start_P19" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="272" y="582" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="233" y="623" width="114" height="53" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T1_OtevritOdkaz_di" bpmnElement="T1_OtevritOdkaz" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="391" y="560" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T2_Prihlasit_di" bpmnElement="T2_Prihlasit" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="599" y="560" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G1_ZapsanKurz_di" bpmnElement="G1_ZapsanKurz" isMarkerVisible="true" bioc:stroke="#6b3c00" bioc:fill="#ffe0b2" color:background-color="#ffe0b2" color:border-color="#6b3c00">
+        <dc:Bounds x="811" y="575" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="785" y="628" width="105" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T3_ZapsatKurz_di" bpmnElement="T3_ZapsatKurz" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="937" y="378" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G2_Merge_di" bpmnElement="G2_Merge" isMarkerVisible="true" bioc:stroke="#6b3c00" bioc:fill="#ffe0b2" color:background-color="#ffe0b2" color:border-color="#6b3c00">
+        <dc:Bounds x="1123" y="575" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T4_ActiveBookings_di" bpmnElement="T4_ActiveBookings" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="1262" y="560" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G3_MergeLoop_di" bpmnElement="G3_MergeLoop" isMarkerVisible="true" bioc:stroke="#6b3c00" bioc:fill="#ffe0b2" color:background-color="#ffe0b2" color:border-color="#6b3c00">
+        <dc:Bounds x="1474" y="575" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T5_Registrovat_di" bpmnElement="T5_Registrovat" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="1626" y="560" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T6_ZjistitStav_di" bpmnElement="T6_ZjistitStav" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="1834" y="560" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G4_Stav_di" bpmnElement="G4_Stav" isMarkerVisible="true" bioc:stroke="#6b3c00" bioc:fill="#ffe0b2" color:background-color="#ffe0b2" color:border-color="#6b3c00">
+        <dc:Bounds x="2059" y="575" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2111" y="586" width="58" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G5_Zustat_di" bpmnElement="G5_Zustat" isMarkerVisible="true" bioc:stroke="#6b3c00" bioc:fill="#ffe0b2" color:background-color="#ffe0b2" color:border-color="#6b3c00">
+        <dc:Bounds x="2241" y="757" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2225" y="728" width="81" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="IE_PredZahajenim_di" bpmnElement="IE_PredZahajenim" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="2404" y="764" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2363" y="805" width="118" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T7_OveritStav_di" bpmnElement="T7_OveritStav" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="2549" y="742" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G8_Misto_di" bpmnElement="G8_Misto" isMarkerVisible="true" bioc:stroke="#6b3c00" bioc:fill="#ffe0b2" color:background-color="#ffe0b2" color:border-color="#6b3c00">
+        <dc:Bounds x="2774" y="757" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2747" y="740" width="105" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T8_Odebrat_di" bpmnElement="T8_Odebrat" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="2367" y="911" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Odebran_di" bpmnElement="End_Odebran" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="2599" y="933" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2568" y="974" width="99" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G6_MergeRez_di" bpmnElement="G6_MergeRez" isMarkerVisible="true" bioc:stroke="#6b3c00" bioc:fill="#ffe0b2" color:background-color="#ffe0b2" color:border-color="#6b3c00">
+        <dc:Bounds x="2930" y="393" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G7_Zrusit_di" bpmnElement="G7_Zrusit" isMarkerVisible="true" bioc:stroke="#6b3c00" bioc:fill="#ffe0b2" color:background-color="#ffe0b2" color:border-color="#6b3c00">
+        <dc:Bounds x="3086" y="393" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3068" y="448" width="87" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Rezervovano_di" bpmnElement="End_Rezervovano" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="3288" y="400" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3260" y="441" width="92" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T9_ZrusitRez_di" bpmnElement="T9_ZrusitRez" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="3212" y="209" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Zrusena_di" bpmnElement="End_Zrusena" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="3444" y="231" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3415" y="272" width="95" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DO_Terminy_di" bpmnElement="DO_Terminy" bioc:stroke="#5b176d" bioc:fill="#e1bee7" color:background-color="#e1bee7" color:border-color="#5b176d">
+        <dc:Bounds x="1572" y="465" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1544" y="434" width="93" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DS_Moodle_di" bpmnElement="DS_Moodle" bioc:stroke="#5b176d" bioc:fill="#e1bee7" color:background-color="#e1bee7" color:border-color="#5b176d">
+        <dc:Bounds x="1760" y="715" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1736" y="771" width="98" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F01_di" bpmnElement="F01">
+        <di:waypoint x="308" y="600" />
+        <di:waypoint x="391" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F02_di" bpmnElement="F02">
+        <di:waypoint x="501" y="600" />
+        <di:waypoint x="599" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F03_di" bpmnElement="F03">
+        <di:waypoint x="709" y="600" />
+        <di:waypoint x="811" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F04_di" bpmnElement="F04">
+        <di:waypoint x="836" y="575" />
+        <di:waypoint x="836" y="418" />
+        <di:waypoint x="937" y="418" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="882" y="403" width="15" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F05_di" bpmnElement="F05">
+        <di:waypoint x="861" y="600" />
+        <di:waypoint x="1123" y="600" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="970" y="583" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F06_di" bpmnElement="F06">
+        <di:waypoint x="1047" y="418" />
+        <di:waypoint x="1148" y="418" />
+        <di:waypoint x="1148" y="575" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F07_di" bpmnElement="F07">
+        <di:waypoint x="1173" y="600" />
+        <di:waypoint x="1262" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F08_di" bpmnElement="F08">
+        <di:waypoint x="1372" y="600" />
+        <di:waypoint x="1474" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F20_di" bpmnElement="F20">
+        <di:waypoint x="2799" y="807" />
+        <di:waypoint x="2799" y="1107" />
+        <di:waypoint x="1499" y="1107" />
+        <di:waypoint x="1499" y="625" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2806" y="899" width="15" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F09_di" bpmnElement="F09">
+        <di:waypoint x="1524" y="600" />
+        <di:waypoint x="1626" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F10_di" bpmnElement="F10">
+        <di:waypoint x="1736" y="600" />
+        <di:waypoint x="1834" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F11_di" bpmnElement="F11">
+        <di:waypoint x="1944" y="600" />
+        <di:waypoint x="2059" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F12_di" bpmnElement="F12">
+        <di:waypoint x="2084" y="575" />
+        <di:waypoint x="2084" y="418" />
+        <di:waypoint x="2930" y="418" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2117" y="403" width="65" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F13_di" bpmnElement="F13">
+        <di:waypoint x="2084" y="625" />
+        <di:waypoint x="2084" y="782" />
+        <di:waypoint x="2241" y="782" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2117" y="763" width="66" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F14_di" bpmnElement="F14">
+        <di:waypoint x="2291" y="782" />
+        <di:waypoint x="2404" y="782" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2330" y="763" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F15_di" bpmnElement="F15">
+        <di:waypoint x="2266" y="807" />
+        <di:waypoint x="2266" y="951" />
+        <di:waypoint x="2367" y="951" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2302" y="933" width="15" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F17_di" bpmnElement="F17">
+        <di:waypoint x="2440" y="782" />
+        <di:waypoint x="2549" y="782" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F18_di" bpmnElement="F18">
+        <di:waypoint x="2659" y="782" />
+        <di:waypoint x="2774" y="782" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F19_di" bpmnElement="F19">
+        <di:waypoint x="2824" y="782" />
+        <di:waypoint x="2955" y="782" />
+        <di:waypoint x="2955" y="443" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2870" y="763" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F16_di" bpmnElement="F16">
+        <di:waypoint x="2477" y="951" />
+        <di:waypoint x="2599" y="951" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F21_di" bpmnElement="F21">
+        <di:waypoint x="2980" y="418" />
+        <di:waypoint x="3086" y="418" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F22_di" bpmnElement="F22">
+        <di:waypoint x="3136" y="418" />
+        <di:waypoint x="3288" y="418" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3192" y="403" width="15" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F23_di" bpmnElement="F23">
+        <di:waypoint x="3111" y="393" />
+        <di:waypoint x="3111" y="249" />
+        <di:waypoint x="3212" y="249" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3150" y="233" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F24_di" bpmnElement="F24">
+        <di:waypoint x="3322" y="249" />
+        <di:waypoint x="3444" y="249" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="A_Prihlaseni_di" bpmnElement="A_Prihlaseni">
+        <dc:Bounds x="590" y="690" width="154.7535188645235" height="43" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_Registrace_di" bpmnElement="A_Registrace">
+        <dc:Bounds x="1668" y="440" width="254.54690491384812" height="57" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_CekaciListina_di" bpmnElement="A_CekaciListina">
+        <dc:Bounds x="2361" y="660" width="279" height="43" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_Odebrat_di" bpmnElement="A_Odebrat">
+        <dc:Bounds x="2337" y="1030" width="173" height="40" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_Zrusit_di" bpmnElement="A_Zrusit">
+        <dc:Bounds x="3169" y="120" width="271" height="43" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_1wt0fyy_di" bpmnElement="TextAnnotation_1wt0fyy">
+        <dc:Bounds x="290" y="460" width="351.7211809010596" height="43" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DIA_Terminy_di" bpmnElement="DIA_Terminy">
+        <di:waypoint x="1608" y="512" />
+        <di:waypoint x="1639" y="560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_Moodle_di" bpmnElement="DOA_Moodle">
+        <di:waypoint x="1703" y="640" />
+        <di:waypoint x="1762" y="715" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_Moodle_T6_di" bpmnElement="DIA_Moodle_T6">
+        <di:waypoint x="1810" y="731" />
+        <di:waypoint x="1869" y="640" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_CekaciListina_di" bpmnElement="Assoc_A_CekaciListina">
+        <di:waypoint x="2422" y="764" />
+        <di:waypoint x="2421" y="703" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_Odebrat_di" bpmnElement="Assoc_A_Odebrat">
+        <di:waypoint x="2422" y="991" />
+        <di:waypoint x="2422" y="1030" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_1nhactg_di" bpmnElement="Association_1nhactg">
+        <di:waypoint x="446" y="560" />
+        <di:waypoint x="446" y="503" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_Prihlaseni_di" bpmnElement="Assoc_A_Prihlaseni">
+        <di:waypoint x="654" y="640" />
+        <di:waypoint x="654" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_Registrace_di" bpmnElement="Assoc_A_Registrace">
+        <di:waypoint x="1720" y="560" />
+        <di:waypoint x="1720" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_A_Zrusit_di" bpmnElement="Assoc_A_Zrusit">
+        <di:waypoint x="3267" y="209" />
+        <di:waypoint x="3267" y="163" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
